@@ -1,0 +1,80 @@
+classDiagram
+    direction TB
+    class Aplicacao {
+        +executar()
+        +visao_geral()
+        +mapas()
+        +analise()
+        +arquivo()
+        +sobre()
+    }
+    class BaseEducacional {
+        +MEDIA_BRASIL
+        +estados
+        +fontes
+        +regioes
+        +ranking(n)
+        +como_tabela()
+    }
+    class Estado {
+        +sigla
+        +regiao
+        +percentual_tecnico
+        +ideb
+        +renda
+    }
+    class Regiao {
+        +nome
+        +estados
+        +media
+        +acima_de(valor)
+    }
+    class AnalisadorCorrelacao {
+        +matriz(metodo)
+    }
+    class ModeloRegressao {
+        +r2
+        +r2_validacao
+        +coeficientes()
+        +previsoes()
+    }
+    class LeitorArquivo {
+        <<abstract>>
+        +criar(nome, conteudo)$
+        +converter_numeros(tabela)$
+        +ler()*
+    }
+    class LeitorTexto {
+        +texto
+        +ler()
+    }
+    class LeitorExcel {
+        +ler()
+    }
+    class AnalisadorTexto {
+        +resumo()
+        +mais_frequentes(n)
+    }
+    class Grafico {
+        +ranking()
+        +barras()
+        +dispersao()
+        +correlacao()
+    }
+    class MapaBrasil {
+        +por_estado(valores, titulo)
+        +por_regiao(regioes)
+    }
+    LeitorArquivo <|-- LeitorTexto
+    LeitorArquivo <|-- LeitorExcel
+    BaseEducacional "1" *-- "26" Estado
+    BaseEducacional ..> Regiao : cria
+    Regiao "1" o-- "*" Estado
+    Aplicacao *-- BaseEducacional
+    Aplicacao *-- Grafico
+    Aplicacao *-- MapaBrasil
+    Aplicacao ..> LeitorArquivo : usa
+    Aplicacao ..> AnalisadorTexto : usa
+    Aplicacao ..> AnalisadorCorrelacao : usa
+    Aplicacao ..> ModeloRegressao : usa
+    MapaBrasil ..> Grafico : estilo
